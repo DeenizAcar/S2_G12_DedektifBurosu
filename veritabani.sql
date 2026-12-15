@@ -236,3 +236,39 @@ INSERT INTO alibiler (vaka_id, kisi_id, yer, baslangic, bitis, aciklama) VALUES
 
 -- Vakayı çözme
 -- UPDATE vakalar SET durum = 'Çözüldü', fail_id = ? WHERE id = ?;
+
+-- Yeni Vaka / Zaman Çizelgesi / Şüphe Analizi ekranlarının sorguları.
+-- Sütun sırası, GUI'nin beklediği satır biçimiyle aynıdır (CLAUDE.md sözleşmesi).
+
+-- vaka_getir(vaka_id)
+-- SELECT id, baslik, aciklama, olay_yeri, olay_baslangic, olay_bitis, durum, dedektif_id, fail_id
+-- FROM vakalar WHERE id = ?;
+
+-- vaka_ekle(vaka)
+-- INSERT INTO vakalar (baslik, aciklama, olay_yeri, olay_baslangic, olay_bitis, durum, dedektif_id, fail_id)
+-- VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+-- vaka_guncelle(vaka)
+-- UPDATE vakalar SET baslik = ?, aciklama = ?, olay_yeri = ?, olay_baslangic = ?, olay_bitis = ?,
+--        durum = ?, dedektif_id = ?, fail_id = ?
+-- WHERE id = ?;
+
+-- vaka_sil(vaka_id)  (deliller, alibiler ve vaka_kisileri ON DELETE CASCADE ile silinir)
+-- DELETE FROM vakalar WHERE id = ?;
+
+-- vaka_supheliler(vaka_id)
+-- SELECT k.id, k.ad, k.soyad, vk.motif
+-- FROM vaka_kisileri vk
+-- JOIN kisiler k ON k.id = vk.kisi_id
+-- WHERE vk.vaka_id = ? AND vk.rol = 'Şüpheli'
+-- ORDER BY k.soyad, k.ad;
+
+-- vaka_alibileri(vaka_id)  (sıra Alibi kurucusuyla aynı: kisi_id, yer, baslangic, bitis, aciklama, id)
+-- SELECT kisi_id, yer, baslangic, bitis, aciklama, id
+-- FROM alibiler WHERE vaka_id = ?
+-- ORDER BY baslangic;
+
+-- vaka_delilleri(vaka_id)
+-- SELECT id, kisi_id, tur, aciklama, yer, zaman, kayit_tarihi, analiz_turu, kaynak, tanik_id
+-- FROM deliller WHERE vaka_id = ?
+-- ORDER BY zaman;

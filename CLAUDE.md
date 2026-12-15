@@ -57,12 +57,20 @@ kod/
     kisi.py               # Kisi, Supheli, Tanik, Dedektif
     delil.py              # Delil, FizikselDelil, DijitalDelil, TanikIfadesi
     vaka.py               # Vaka
+    alibi.py              # Alibi
+    tarih.py              # tarih_coz(): Vaka ve Alibi'nin ortak tarih doğrulaması
     sorusturma.py         # Sorusturma (analiz motoru)
   gui/                    # arayüz (YZ serbest)
-    ana_pencere.py        # ekran akışı: giriş -> masa -> ekranlar; SAYFALAR sözlüğü
+    ana_pencere.py        # ekran akışı: giriş -> masa -> ekranlar; EKRANLAR / SAYFALAR sözlükleri
     sahne.py              # Sahne taban sınıfı: masa arka planı, ölçekleme, tıklanabilir nesneler
     giris_ekrani.py       # personel kartıyla dedektif girişi
     masa.py               # ana ekran: masadaki nesneler ekranlara açılır
+    sahis_arsivi.py       # kişi CRUD ekranı
+    yeni_vaka.py          # vaka CRUD + durum akışı ekranı
+    analiz_sahnesi.py     # vaka seçicili ekranların taban sınıfı (AnalizSahnesi)
+    zaman_cizelgesi.py    # alibi/delil zaman çizelgesi (AnalizSahnesi'nden)
+    suphe_analizi.py      # şüphe sıralaması, analiz raporu, fail işaretleme (AnalizSahnesi'nden)
+    vaka_verisi.py        # VeriTabani satırlarını model nesnelerine çevirir; VakaAnalizi
     yapim_asamasinda.py   # henüz yazılmamış ekranlar için geçici "iç yazışma" sayfası
     tema.py               # renkler, yazı tipleri, kâğıt temalı Treeview stili
     dokular.py            # Pillow ile kâğıt/masa/kraft/damga görüntüleri
@@ -88,6 +96,26 @@ gerektirirse bu listeye eklenir. `vt` `None` ise ekranlar "bağlantısız" modda
 | `kisi_ekle(kisi)` | yeni id (int); `kisi` bir `Kisi` nesnesi, id'si de nesneye yazılır | şahıs arşivi |
 | `kisi_guncelle(kisi)` | — (`kisi.id`'ye göre günceller) | şahıs arşivi |
 | `kisi_sil(kisi_id)` | — | şahıs arşivi |
+| `vaka_getir(vaka_id)` | `(id, baslik, aciklama, olay_yeri, olay_baslangic, olay_bitis, durum, dedektif_id, fail_id)` veya `None` | yeni vaka, zaman çizelgesi, şüphe analizi |
+| `vaka_ekle(vaka)` | yeni id (int); `vaka` bir `Vaka` nesnesi, id'si de nesneye yazılır | yeni vaka |
+| `vaka_guncelle(vaka)` | — (`vaka.id`'ye göre tüm sütunları günceller; durum ve fail_id dahil) | yeni vaka, şüphe analizi |
+| `vaka_sil(vaka_id)` | — | yeni vaka |
+| `vaka_supheliler(vaka_id)` | `[(kisi_id, ad, soyad, motif), ...]` (rol = 'Şüpheli') | zaman çizelgesi, şüphe analizi |
+| `vaka_alibileri(vaka_id)` | `[(kisi_id, yer, baslangic, bitis, aciklama, id), ...]` baslangic sırasıyla | zaman çizelgesi, şüphe analizi |
+| `vaka_delilleri(vaka_id)` | `[(id, kisi_id, tur, aciklama, yer, zaman, kayit_tarihi, analiz_turu, kaynak, tanik_id), ...]` | zaman çizelgesi, şüphe analizi |
+
+Bu metotların SQL metinleri `veritabani.sql`'in 3. bölümünde öneri olarak duruyor; `VeriTabani`
+metotlarını sınıf sahibi yazar. Metot yoksa ekranlar çökmez, "metodu henüz yazılmadı" der.
+
+GUI model nesnelerini `gui/vaka_verisi.py` içinde kurar:
+- `Vaka(baslik, olay_yeri, olay_baslangic, olay_bitis, dedektif_id, aciklama, durum, fail_id, id)`
+- `Supheli(ad, soyad, id=kisi_id, motif=motif)`
+- `Alibi(kisi_id, yer, baslangic, bitis, aciklama, id)`
+- Delil sınıfları **anahtar sözcüklerle** çağrılır; parametre adları tablo sütunlarıyla aynı olmalı:
+  `FizikselDelil(aciklama=, yer=, kayit_tarihi=, zaman=, kisi_id=, id=, analiz_turu=)`,
+  `DijitalDelil(..., kaynak=)`, `TanikIfadesi(..., tanik_id=)`. `zaman` `'YYYY-MM-DD HH:MM'` metni
+  ya da `None` tutulur (Sorusturma metin karşılaştırır); `guvenilirlik()` 0–100 döndürür.
+  `modeller/delil.py` yoksa analiz ekranları delilsiz çalışır ve uyarı gösterir.
 
 Ekle/güncelle/sil hataları (UNIQUE TC, fail olarak kayıtlı kişiyi silme → FOREIGN KEY) `VeriTabani`
 içinde yutulmaz; GUI yakalayıp anlamlı mesaj gösterir. GUI `Kisi` nesnesini konumsal parametrelerle
@@ -109,6 +137,7 @@ Yeni ekran bağlamak: `ana_pencere.py` içinde `sayfa_ac()` ilgili anahtar için
 - `Delil` → `FizikselDelil`, `DijitalDelil`, `TanikIfadesi` — her alt sınıf `guvenilirlik()`'i farklı hesaplar
   (fiziksel yüksek/sabit, tanık ifadesi zamanla düşer)
 - `Vaka` — durum akışı: Açık → Soruşturmada → Çözüldü / Kapandı
+- `Alibi` — bir kişinin bir aralıkta bir yerde olduğu iddiası (`aralikta_mi`)
 - `Sorusturma` — alibi çelişkisi tespiti + şüphe puanı
 - `VeriTabani` — tüm SQL işlemleri, parametreli sorgular (`?`), string birleştirme yok
 
@@ -138,7 +167,7 @@ sınıfında (setter `ValueError` fırlatır), GUI yalnızca hatayı yakalayıp 
 |---|---|---|
 | Deniz Acar (DeenizAcar) | `Kisi`, `Supheli`, `Tanik`, `Dedektif`, `VeriTabani` | Giriş, Masa, Şahıs Arşivi |
 | AhmetRasimVural | `Delil`, `FizikselDelil`, `DijitalDelil`, `TanikIfadesi` | Vaka Dosyası, İlişki Panosu |
-| Xavnetex | `Vaka`, `Sorusturma` | Yeni Vaka, Zaman Çizelgesi, Şüphe Analizi |
+| Xavnetex | `Vaka`, `Alibi`, `Sorusturma` | Yeni Vaka, Zaman Çizelgesi, Şüphe Analizi |
 
 (Üye adları ve GitHub kullanıcı adları README'deki tabloda.)
 

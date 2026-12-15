@@ -10,7 +10,7 @@ Dedektif büroları için vaka, şüpheli ve delil yönetimi yapan; alibi çeli�
 |---|---|---|---|
 | Deniz Acar | [DeenizAcar](https://github.com/DeenizAcar) | `Kisi`, `Supheli`, `Tanik`, `Dedektif`, `VeriTabani` | Giriş ekranı, vaka masası, şahıs arşivi |
 | _Ad Soyad_ | [AhmetRasimVural](https://github.com/AhmetRasimVural) | `Delil`, `FizikselDelil`, `DijitalDelil`, `TanikIfadesi` | Vaka dosyası (deliller), ilişki panosu |
-| _Ad Soyad_ | [Xavnetex](https://github.com/Xavnetex) | `Vaka`, `Sorusturma` | Yeni vaka, zaman çizelgesi, şüphe analizi |
+| _Ad Soyad_ | [Xavnetex](https://github.com/Xavnetex) | `Vaka`, `Alibi`, `Sorusturma` | Yeni vaka, zaman çizelgesi, şüphe analizi |
 
 ## Kullanılan Teknolojiler
 
@@ -53,6 +53,9 @@ https://github.com/DeenizAcar/S2_G12_DedektifBurosu
 | Claude | `README.md` şablonu |
 | Claude | `kod/main.py` ve `kod/gui/` klasörü: pencere akışı, giriş ekranı, vaka masası, geçici sayfalar, tema, dokular ve efektler |
 | Claude | `kod/gui/sesler/*.wav`: ses efektleri Python koduyla sentezlendi (hazır ses dosyası kullanılmadı) |
+| Claude | `kod/gui/yeni_vaka.py`, `zaman_cizelgesi.py`, `suphe_analizi.py`, `analiz_sahnesi.py`, `vaka_verisi.py`: Yeni Vaka, Zaman Çizelgesi ve Şüphe Analizi ekranları |
+| Claude | `veritabani.sql` 3. bölüm: vaka ekranlarının kullandığı sorgu metinleri (öneri) |
+| Claude | `Vaka`, `Alibi`, `Sorusturma` (Xavnetex): öğretmen modu — sınıfların ne yapması gerektiğini anlatan bir tarif (kodsuz) ve yazılan koddaki hataların yeri/nedeni |
 
 | Claude | Back end (`kod/modeller/`, `kod/veritabani.py`): kod yazdırılmadı. Kavram açıklaması, hata mesajlarının anlamı ve hataların yeri/nedeni hakkında açıklama alındı; düzeltmeler öğrenciler tarafından yazıldı. |
 
