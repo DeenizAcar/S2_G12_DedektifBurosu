@@ -9,12 +9,18 @@ from gui import efektler, tema
 from gui.giris_ekrani import GirisEkrani
 from gui.masa import Masa
 from gui.sahis_arsivi import SahisArsivi
+from gui.suphe_analizi import SupheAnalizi
 from gui.yapim_asamasinda import YapimAsamasinda
+from gui.yeni_vaka import YeniVaka
+from gui.zaman_cizelgesi import ZamanCizelgesi
 
 # Hazır olan ekranlar. Her ekran sınıfı (master, uygulama, vaka_id=None) alır.
 # Burada olmayan anahtarlar için geçici "yapım aşamasında" sayfası açılır.
 EKRANLAR = {
     "kisiler": SahisArsivi,
+    "yeni_vaka": YeniVaka,
+    "zaman_cizelgesi": ZamanCizelgesi,
+    "analiz": SupheAnalizi,
 }
 
 # Henüz yazılmamış ekranlar — anahtar: (ekran başlığı, ekranı hazırlayacak üye).

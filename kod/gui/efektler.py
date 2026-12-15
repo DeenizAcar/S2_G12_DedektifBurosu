@@ -76,8 +76,8 @@ def damga_bas(canvas, x, y, metin, renk, boyut, aci=-12, ses=None, bitince=None,
     return oge
 
 
-def daktilo_yaz(canvas, oge, metin, hiz=38, ses=None, bitince=None):
-    """Canvas üzerindeki bir metni harf harf yazar."""
+def daktilo_yaz(canvas, oge, metin, hiz=38, ses=None, bitince=None, parca=1):
+    """Canvas üzerindeki bir metni harf harf yazar (uzun metinlerde her adımda `parca` harf)."""
 
     def adim(i):
         try:
@@ -88,7 +88,7 @@ def daktilo_yaz(canvas, oge, metin, hiz=38, ses=None, bitince=None):
                 ses.cal("daktilo")
             if i < len(metin):
                 bekle = hiz * 6 if metin[i - 1:i] == "\n" else hiz
-                canvas.after(bekle, adim, i + 1)
+                canvas.after(bekle, adim, min(len(metin), i + parca))
             else:
                 if ses:
                     ses.cal("zil")
