@@ -13,7 +13,7 @@ README ad-soyadlar ve YZ tablosu düzeltildi.
    Deniz `veritabani.py`'yi kendi commit edecek. README beyanına kullandığı diğer YZ aracının adı eklenecek.
 2. Ahmet: `vaka_dosyasi.py`, `iliski_panosu.py`, `ana_pencere.py` kendi adıyla commit.
 3. Demo puanları: Can 100, Hakan 31, Selin 15, Murat 15 (Can'da 2 alibi çelişkisi).
-4. TAMAM: sinif_diyagrami.pdf, ekran_goruntuleri.pdf (depo kökünde; kod değişirse yeniden üret). Kalan: sunum, commit_gecmisi.pdf, temiz .db, zip ve zip testi.
+4. TAMAM: sinif_diyagrami.pdf, ekran_goruntuleri.pdf (depo kökünde; kod değişirse yeniden üret). sunum.pptx de TAMAM (18 slayt, puanlar uygulamadan). Kalan: README'ye diğer YZ aracının adı, commit_gecmisi.pdf, temiz .db, zip ve zip testi.
 
 **Dikkat:**
 - Back end'i (`modeller/**`, `veritabani.py`) YZ yazmaz; yalnızca öğretmen modu.
