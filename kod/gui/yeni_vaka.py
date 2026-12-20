@@ -82,8 +82,8 @@ class YeniVaka(Sahne):
         stil = tema.tablo_stili_uygula(self)
         self.liste = ttk.Treeview(self.liste_cercevesi, columns=("no", "baslik", "durum", "tarih"),
                                   show="headings", style=stil, selectmode="browse")
-        for sutun, baslik, genislik, yayil in (("no", "NO", 60, False), ("baslik", "BAŞLIK", 200, True),
-                                                ("durum", "DURUM", 130, False), ("tarih", "TARİH", 110, False)):
+        for sutun, baslik, genislik, yayil in (("no", "NO", 55, False), ("baslik", "BAŞLIK", 130, True),
+                                                ("durum", "DURUM", 130, False), ("tarih", "TARİH", 125, False)):
             self.liste.heading(sutun, text=baslik, anchor="w")
             self.liste.column(sutun, width=genislik, stretch=yayil, anchor="w")
         self.liste.tag_configure("cift", background="#e4dcc4")
