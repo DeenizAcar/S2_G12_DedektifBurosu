@@ -1,23 +1,24 @@
 # Devir notu
 
-## Şu anki durum (20.12.2026)
+## Şu anki durum (20.12.2026, akşam)
 
-**Teslim:** 21 Aralık 12.00, zip `S2_G12_DedektifBurosu.zip`. Sunum 22 Aralık. Üç üye Deniz'in bilgisayarında toplandı.
+**Teslim:** 21 Aralık (Pazartesi) 12.00, zip `S2_G12_DedektifBurosu.zip`. Sunum 22 Aralık.
+Deniz'in bilgisayarında Deniz + Ahmet çalışıyor; Haktan burada değil.
 
-**Hazır:** `kisi.py`, `vaka.py`, `alibi.py`, `tarih.py`, `sorusturma.py`; `VeriTabani` (dedektif + kişi metotları);
-ekranlar: Giriş, Masa, Şahıs Arşivi, Yeni Vaka, Zaman Çizelgesi, Şüphe Analizi.
-Kontroller: kisi 53/53, veritabani 26/26, uygulama import ediliyor.
+**Hazır ve doğrulandı:** kisi 53/53, veritabani 26/26. Haktan'ın 3 ekranı geçici veri sınıfıyla hatasız açılıyor.
+README ad-soyadlar ve YZ tablosu düzeltildi.
 
-**Eksik:**
-1. `VeriTabani` vaka metotları (Deniz): `vaka_getir`, `vaka_ekle`, `vaka_guncelle`, `vaka_sil`, `vaka_supheliler`,
-   `vaka_alibileri`, `vaka_delilleri` (sözleşme CLAUDE.md'de).
-2. `modeller/delil.py` (Ahmet, kendisi yazacak).
-3. Vaka Dosyası + İlişki Panosu ekranları (GUI, Ahmet'in payı; delil/vaka-kişi metot adları henüz kararlaştırılmadı).
-4. GUI: çıkışta onay, kaydedilmemiş değişiklikte onay, silme onaylarında "Sil/Vazgeç" (global standart) kontrol edilecek.
-5. README ad-soyadlar (Haktan Yürür, Ahmet Rasim Vural) ve YZ tablosundaki fazla boş satır.
-6. Teslim dosyaları: sinif_diyagrami.pdf, ekran_goruntuleri.pdf, commit_gecmisi.pdf, sunum, zip.
+**Sıradaki (sırayla):**
+1. Deniz: 7 vaka metodu (`kod/deneme_vaka.py`, hedef 9/9).
+2. Ahmet: `modeller/delil.py` (`kod/deneme_delil.py`), kendi adıyla parça parça commit.
+3. Delil ve vaka-kişi metot adlarını kararlaştır (öneri: `vaka_kisileri`, `delil_ekle`, `delil_guncelle`,
+   `delil_sil`, `vaka_kisi_ekle`, `vaka_kisi_sil`), sonra Vaka Dosyası + İlişki Panosu ekranları.
+4. GUI: çıkışta onay, kaydedilmemiş değişiklik onayı, silme onaylarında "Sil/Vazgeç".
+5. Haktan'ın yerine (biz): ekran testi, sınıf diyagramı, ekran görüntüleri. Kendi kodunun sunumu onda kalır.
+6. commit_gecmisi.pdf, sunum, temiz .db, zip, zip'i başka klasörde çalıştırma.
 
 **Dikkat:**
 - Back end'i (`modeller/**`, `veritabani.py`) YZ yazmaz; yalnızca öğretmen modu.
-- Bu bilgisayarın git kimliği DeenizAcar. Arkadaşların yazdığı dosyalar onların adıyla commit edilmeli
-  (kendi bilgisayarı/hesabı, yoksa `git commit --author=...`).
+- Bu bilgisayarın git kimliği DeenizAcar. Ahmet'in dosyaları
+  `--author="Ahmet Rasim Vural <360175582+AhmetRasimVural@users.noreply.github.com>"` ile ya da kendi
+  bilgisayarından commit edilmeli.
