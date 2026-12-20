@@ -38,8 +38,13 @@ Efektler: damga basma animasyonu, daktilo yazısı, hatalı girişte titreme ve 
 ## Kurulum ve Çalıştırma
 
 1. Projeyi PyCharm'da açın.
-2. `requirements.txt` için PyCharm'ın önerdiği **Install requirements** uyarısını kabul edin.
+2. Gerekli kütüphaneleri kurun: PyCharm'ın önerdiği **Install requirements** uyarısını kabul edin ya da
+   Terminal sekmesine `pip install -r kod/requirements.txt` yazın.
 3. `kod/main.py` dosyasını çalıştırın.
+4. Giriş ekranına örnek sicil numarasını yazın: `D-1042` (Nur Kaya) ya da `D-0877` (Orhan Tekin).
+
+Veri tabanı `kod/dedektif_burosu.db` dosyasıdır. Dosya yoksa ilk açılışta `veritabani.sql` ile örnek verilerle
+birlikte oluşturulur; örnek verilere dönmek için dosyayı silip uygulamayı yeniden açmak yeterlidir.
 
 ## GitHub Deposu
 
@@ -59,5 +64,3 @@ https://github.com/DeenizAcar/S2_G12_DedektifBurosu
 | Claude | `kod/gui/vaka_dosyasi.py`, `iliski_panosu.py`, `onay.py`: Vaka Dosyası ve İlişki Panosu ekranları, onay pencereleri |
 | Claude | `sinif_diyagrami.pdf` (koddan otomatik üretildi), `ekran_goruntuleri.pdf` ve `sunum.pptx` |
 | Claude | Back end (`kod/modeller/`, `kod/veritabani.py`): kod yazdırılmadı. Kavram açıklaması, hata mesajlarının anlamı ve hataların yeri/nedeni hakkında açıklama alındı; düzeltmeler öğrenciler tarafından yazıldı. |
-
-_(Proje ilerledikçe güncellenecek.)_
