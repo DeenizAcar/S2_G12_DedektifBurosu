@@ -7,9 +7,11 @@ import customtkinter as ctk
 
 from gui import efektler, onay, tema
 from gui.giris_ekrani import GirisEkrani
+from gui.iliski_panosu import IliskiPanosu
 from gui.masa import Masa
 from gui.sahis_arsivi import SahisArsivi
 from gui.suphe_analizi import SupheAnalizi
+from gui.vaka_dosyasi import VakaDosyasi
 from gui.yapim_asamasinda import YapimAsamasinda
 from gui.yeni_vaka import YeniVaka
 from gui.zaman_cizelgesi import ZamanCizelgesi
@@ -21,6 +23,8 @@ EKRANLAR = {
     "yeni_vaka": YeniVaka,
     "zaman_cizelgesi": ZamanCizelgesi,
     "analiz": SupheAnalizi,
+    "vaka_detay": VakaDosyasi,
+    "iliski_panosu": IliskiPanosu,
 }
 
 # Henüz yazılmamış ekranlar — anahtar: (ekran başlığı, ekranı hazırlayacak üye).
