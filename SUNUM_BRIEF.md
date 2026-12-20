@@ -248,7 +248,7 @@ Hocanın kuralına göre katman bazında:
 |---|---|---|
 | Arayüz (GUI) | Serbest | Arayüz kodu, dokular, efektler, sesler Claude ile üretildi |
 | **Back end (OOP iş mantığı)** | Kod üretimi yasak | **Tüm model sınıfları ve `VeriTabani` öğrenciler tarafından yazıldı.** YZ yalnızca kavram anlattı, hataların yerini ve nedenini söyledi (hoca bunu 23.11.2026'da onayladı); düzeltmeleri öğrenciler yaptı |
-| Veri tabanı (SQL, şema) | İhtiyaç hâlinde | Tablo tasarımı, örnek veri ve sorgu metinleri Claude ile hazırlandı |
+| Veri tabanı (SQL, şema) | İhtiyaç hâlinde | `VeriTabani` sınıfını öğrenci yazdı; tablo tasarımı, örnek veri ve sorgu metinleri Claude ile hazırlandı |
 | Dokümantasyon | Serbest | README, diyagram, sunum |
 
 Beyan README'nin "Yapay Zekâ Kullanım Beyanı" bölümündedir. Sunumda bu konuyu **saklama, kendin aç**:
