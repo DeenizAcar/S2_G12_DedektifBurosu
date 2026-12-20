@@ -10,7 +10,7 @@ README ad-soyadlar ve YZ tablosu düzeltildi.
 
 **Sıradaki (sırayla):**
 1. Deniz: 7 vaka metodu (`kod/deneme_vaka.py`, hedef 9/9).
-2. Ahmet: `modeller/delil.py` (`kod/deneme_delil.py`), kendi adıyla parça parça commit.
+2. TAMAM: `modeller/delil.py` depoda (ffb5d8f, yazar Ahmet), `deneme_delil.py` 24/24.
 3. Deniz: 6 metot daha (`vaka_kisileri`, `vaka_kisi_ekle`, `vaka_kisi_sil`, `delil_ekle`, `delil_guncelle`,
    `delil_sil`; sözleşme CLAUDE.md, SQL veritabani.sql 3. bölüm).
 4. Vaka Dosyası + İlişki Panosu yazıldı, geçici sınıflarla test edildi. `vaka_dosyasi.py`, `iliski_panosu.py`
