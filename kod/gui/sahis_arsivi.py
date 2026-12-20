@@ -14,7 +14,7 @@ from tkinter import messagebox, ttk
 
 import customtkinter as ctk
 
-from gui import efektler, tema
+from gui import efektler, onay, tema
 from gui.sahne import Sahne
 from modeller.kisi import Kisi
 
@@ -37,6 +37,7 @@ class SahisArsivi(Sahne):
         self.durum_metni = ""
         self.durum_rengi = tema.RENKLER["kirmizi"]
         self.liste_notu = ""
+        self.kayitli_form = ("",) * len(ALANLAR)
 
         self._widgetlari_olustur()
         self.listeyi_yenile()
@@ -60,7 +61,7 @@ class SahisArsivi(Sahne):
         dugme = dict(corner_radius=3, height=44, font=(tema.DAKTILO, 15, "bold"),
                      text_color="#f5eedb", bg_color=tema.RENKLER["masa"])
         self.yeni_dugmesi = ctk.CTkButton(self.canvas, text="+ YENİ KART", fg_color="#5d6458",
-                                          hover_color="#4a5046", command=self.yeni_kart, **dugme)
+                                          hover_color="#4a5046", command=self._yeni_istendi, **dugme)
         self.kaydet_dugmesi = ctk.CTkButton(self.canvas, text="KAYDET", fg_color=tema.RENKLER["yesil"],
                                             hover_color="#25552e", command=self.kaydet, **dugme)
         self.sil_dugmesi = ctk.CTkButton(self.canvas, text="SİL", fg_color=tema.RENKLER["kirmizi"],
@@ -196,11 +197,18 @@ class SahisArsivi(Sahne):
         kisi_id = int(secim[0])
         if kisi_id == self.secili_id:
             return
+        if not self.birakilabilir():
+            if self.secili_id is None:
+                self.liste.selection_remove(*self.liste.selection())
+            else:
+                self.liste.selection_set(str(self.secili_id))
+            return
         self.secili_id = kisi_id
         _, ad, soyad, tc_no, dogum, telefon, adres = self.kayitlar[kisi_id]
         for anahtar, deger in zip(("ad", "soyad", "tc", "dogum_tarihi", "telefon", "adres"),
                                   (ad, soyad, tc_no, dogum, telefon, adres)):
             self._girdiye_yaz(anahtar, deger)
+        self.kayitli_form = self._form_degerleri()
         self._durum("")
         self._kart_numarasini_guncelle()
         self.uyg.ses.cal("kagit")
@@ -211,12 +219,23 @@ class SahisArsivi(Sahne):
         if deger:
             alan.insert(0, deger)
 
+    def _form_degerleri(self):
+        return tuple(alan.get().strip() for alan in self.girdiler.values())
+
+    def kaydedilmemis(self):
+        return self._form_degerleri() != self.kayitli_form
+
+    def _yeni_istendi(self):
+        if self.birakilabilir():
+            self.yeni_kart()
+
     # --- işlemler --------------------------------------------------------------
     def yeni_kart(self):
         self.secili_id = None
         self.liste.selection_remove(*self.liste.selection())
         for anahtar in self.girdiler:
             self._girdiye_yaz(anahtar, None)
+        self.kayitli_form = self._form_degerleri()
         self._durum("")
         self._kart_numarasini_guncelle()
         self.girdiler["ad"].focus_set()
@@ -252,6 +271,7 @@ class SahisArsivi(Sahne):
             self._hata_goster(self._vt_hatasini_acikla(hata))
             return
 
+        self.kayitli_form = self._form_degerleri()
         self.listeyi_yenile()
         self._kart_numarasini_guncelle()
         self._durum("Kayıt eklendi." if yeni_kayit else "Kayıt güncellendi.", tema.RENKLER["yesil"])
@@ -264,8 +284,8 @@ class SahisArsivi(Sahne):
             self._hata_goster("Silmek için önce listeden bir kişi seçin.")
             return
         _, ad, soyad, *_ = self.kayitlar[self.secili_id]
-        if not messagebox.askyesno("Kaydı sil", f"{ad} {soyad} arşivden kalıcı olarak silinsin mi?\n"
-                                                f"Bu işlem geri alınamaz."):
+        if not onay.sor(self, "Kaydı sil", f"{ad} {soyad} arşivden kalıcı olarak silinsin mi?\n"
+                                           f"Bu işlem geri alınamaz."):
             return
         try:
             self.uyg.vt.kisi_sil(self.secili_id)

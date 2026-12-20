@@ -13,6 +13,7 @@ from tkinter import messagebox
 import customtkinter as ctk
 
 from gui import dokular, efektler, tema
+from gui import onay
 from gui.analiz_sahnesi import AnalizSahnesi
 from gui.vaka_verisi import VeriEksik, metot
 
@@ -253,7 +254,7 @@ class SupheAnalizi(AnalizSahnesi):
         soru = f"{ad} fail olarak işaretlensin ve vaka \"Çözüldü\" olarak kapatılsın mı?"
         if vaka.durum == "Açık":
             soru += "\n\nVaka şu an açık; önce soruşturmaya alınacak."
-        if not messagebox.askyesno("Faili işaretle", soru + "\nBu işlem geri alınamaz."):
+        if not onay.sor(self, "Faili işaretle", soru + "\nBu işlem geri alınamaz.", evet="İşaretle"):
             return
 
         try:

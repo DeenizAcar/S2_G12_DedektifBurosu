@@ -17,7 +17,7 @@ from tkinter import messagebox, ttk
 
 import customtkinter as ctk
 
-from gui import efektler, tema
+from gui import efektler, onay, tema
 from gui.masa import tarih_bicimle
 from gui.sahne import Sahne
 from gui.vaka_verisi import VeriEksik, dedektif_vakalari, metot, vaka_oku
@@ -41,6 +41,7 @@ class YeniVaka(Sahne):
         self.durum_metni = ""
         self.durum_rengi = tema.RENKLER["kirmizi"]
         self.liste_notu = ""
+        self.kayitli_form = ("",) * (len(ALANLAR) + 1)
 
         self._widgetlari_olustur()
         self.listeyi_yenile()
@@ -68,7 +69,7 @@ class YeniVaka(Sahne):
         dugme = dict(corner_radius=3, font=(tema.DAKTILO, 15, "bold"), text_color="#f5eedb",
                      bg_color=tema.RENKLER["masa"])
         self.yeni_dugmesi = ctk.CTkButton(self.canvas, text="+ YENİ FORM", fg_color="#5d6458",
-                                          hover_color="#4a5046", command=self.yeni_form, **dugme)
+                                          hover_color="#4a5046", command=self._yeni_istendi, **dugme)
         self.kaydet_dugmesi = ctk.CTkButton(self.canvas, text="KAYDET", fg_color=tema.RENKLER["yesil"],
                                             hover_color="#25552e", command=self.kaydet, **dugme)
         self.sil_dugmesi = ctk.CTkButton(self.canvas, text="SİL", fg_color=tema.RENKLER["kirmizi"],
@@ -222,6 +223,12 @@ class YeniVaka(Sahne):
     def _secim_degisti(self, _olay=None):
         secim = self.liste.selection()
         if secim and int(secim[0]) != self.secili_id:
+            if not self.birakilabilir():
+                if self.secili_id is None:
+                    self.liste.selection_remove(*secim)
+                else:
+                    self.liste.selection_set(str(self.secili_id))
+                return
             self._vakayi_sec(int(secim[0]))
             self.uyg.ses.cal("kagit")
 
@@ -244,6 +251,7 @@ class YeniVaka(Sahne):
         self.aciklama.delete("1.0", "end")
         if vaka.aciklama:
             self.aciklama.insert("1.0", vaka.aciklama)
+        self.kayitli_form = self._form_degerleri()
         self._durum("")
         self._formu_guncelle()
 
@@ -253,6 +261,16 @@ class YeniVaka(Sahne):
         if deger:
             alan.insert(0, deger)
 
+    def _form_degerleri(self):
+        return tuple(a.get().strip() for a in self.girdiler.values()) + (self.aciklama.get("1.0", "end").strip(),)
+
+    def kaydedilmemis(self):
+        return self._form_degerleri() != self.kayitli_form
+
+    def _yeni_istendi(self):
+        if self.birakilabilir():
+            self.yeni_form()
+
     # --- işlemler --------------------------------------------------------------
     def yeni_form(self):
         self.secili_id = None
@@ -261,6 +279,7 @@ class YeniVaka(Sahne):
         for anahtar in self.girdiler:
             self._girdiye_yaz(anahtar, None)
         self.aciklama.delete("1.0", "end")
+        self.kayitli_form = self._form_degerleri()
         self._durum("")
         self._formu_guncelle()
         self.girdiler["baslik"].focus_set()
@@ -304,6 +323,7 @@ class YeniVaka(Sahne):
 
         self.secili_id = vaka.id
         self.secili_vaka = vaka
+        self.kayitli_form = self._form_degerleri()
         self.listeyi_yenile()
         self._formu_guncelle()
         self._durum("Vaka dosyası açıldı." if yeni_kayit else "Vaka dosyası güncellendi.", tema.RENKLER["yesil"])
@@ -315,8 +335,9 @@ class YeniVaka(Sahne):
         sonraki = self._sonraki_durum()
         if sonraki is None:
             return
-        if sonraki == "Kapandı" and not messagebox.askyesno(
-                "Dosyayı kapat", "Vaka faili bulunmadan kapatılsın mı?\nKapanan dosya yeniden açılamaz."):
+        if sonraki == "Kapandı" and not onay.sor(
+                self, "Dosyayı kapat", "Vaka faili bulunmadan kapatılsın mı?\nKapanan dosya yeniden açılamaz.",
+                evet="Kapat"):
             return
         try:
             vaka = vaka_oku(self.uyg.vt, self.secili_id)   # formdaki kaydedilmemiş değişiklikler karışmasın
@@ -341,8 +362,8 @@ class YeniVaka(Sahne):
         if self.secili_vaka is None:
             self._hata_goster("Silmek için önce listeden bir vaka seçin.")
             return
-        if not messagebox.askyesno(
-                "Vakayı sil", f"\"{self.secili_vaka.baslik}\" dosyası kalıcı olarak silinsin mi?\n"
+        if not onay.sor(
+                self, "Vakayı sil", f"\"{self.secili_vaka.baslik}\" dosyası kalıcı olarak silinsin mi?\n"
                               f"Vakaya bağlı deliller, alibiler ve kişi bağlantıları da silinir.\n"
                               f"Bu işlem geri alınamaz."):
             return

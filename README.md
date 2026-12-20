@@ -56,6 +56,7 @@ https://github.com/DeenizAcar/S2_G12_DedektifBurosu
 | Claude | `kod/gui/yeni_vaka.py`, `zaman_cizelgesi.py`, `suphe_analizi.py`, `analiz_sahnesi.py`, `vaka_verisi.py`: Yeni Vaka, Zaman Çizelgesi ve Şüphe Analizi ekranları |
 | Claude | `veritabani.sql` 3. bölüm: vaka ekranlarının kullandığı sorgu metinleri (öneri) |
 | Claude | `Vaka`, `Alibi`, `Sorusturma` (Xavnetex): öğretmen modu — sınıfların ne yapması gerektiğini anlatan bir tarif (kodsuz) ve yazılan koddaki hataların yeri/nedeni |
+| Claude | `kod/gui/vaka_dosyasi.py`, `iliski_panosu.py`, `onay.py`: Vaka Dosyası ve İlişki Panosu ekranları, onay pencereleri |
 | Claude | Back end (`kod/modeller/`, `kod/veritabani.py`): kod yazdırılmadı. Kavram açıklaması, hata mesajlarının anlamı ve hataların yeri/nedeni hakkında açıklama alındı; düzeltmeler öğrenciler tarafından yazıldı. |
 
 _(Proje ilerledikçe güncellenecek.)_

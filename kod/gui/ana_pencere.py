@@ -5,7 +5,7 @@ GUI içinde SQL veya iş mantığı yoktur; veriler VeriTabani nesnesinden (vt) 
 """
 import customtkinter as ctk
 
-from gui import efektler, tema
+from gui import efektler, onay, tema
 from gui.giris_ekrani import GirisEkrani
 from gui.masa import Masa
 from gui.sahis_arsivi import SahisArsivi
@@ -49,6 +49,7 @@ class AnaPencere(ctk.CTk):
         self.minsize(1000, 620)
         self.configure(fg_color=tema.RENKLER["masa"])
         self.after(0, self._tam_ekran)
+        self.protocol("WM_DELETE_WINDOW", self.kapat)
 
         self.giris_ekrani_goster()
 
@@ -64,6 +65,16 @@ class AnaPencere(ctk.CTk):
         self.ekran = yeni_ekran
         self.ekran.pack(fill="both", expand=True)
 
+    def kapat(self):
+        uyari = "Programdan çıkmak istiyor musunuz?"
+        if self.ekran is not None and self.ekran.kaydedilmemis():
+            uyari = "Kaydedilmemiş değişiklikler kaybolacak.\n" + uyari
+        if onay.sor(self, "Çıkış", uyari, evet="Çık", hayir="Vazgeç"):
+            self.destroy()
+
+    def _ayrilabilir(self):
+        return self.ekran is None or self.ekran.birakilabilir()
+
     def giris_ekrani_goster(self):
         self._ekran_degistir(GirisEkrani(self, self))
 
@@ -72,15 +83,21 @@ class AnaPencere(ctk.CTk):
         self.masaya_don()
 
     def cikis(self):
+        if not self._ayrilabilir():
+            return
         self.dedektif = None
         self.ses.cal("kagit")
         self.giris_ekrani_goster()
 
     def masaya_don(self):
+        if not self._ayrilabilir():
+            return
         self.ses.cal("kagit")
         self._ekran_degistir(Masa(self, self))
 
     def sayfa_ac(self, anahtar, vaka_id=None):
+        if not self._ayrilabilir():
+            return
         self.ses.cal("kagit")
         if anahtar in EKRANLAR:
             self._ekran_degistir(EKRANLAR[anahtar](self, self, vaka_id=vaka_id))

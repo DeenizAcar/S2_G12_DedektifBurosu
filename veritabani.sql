@@ -272,3 +272,28 @@ INSERT INTO alibiler (vaka_id, kisi_id, yer, baslangic, bitis, aciklama) VALUES
 -- SELECT id, kisi_id, tur, aciklama, yer, zaman, kayit_tarihi, analiz_turu, kaynak, tanik_id
 -- FROM deliller WHERE vaka_id = ?
 -- ORDER BY zaman;
+
+-- vaka_kisileri(vaka_id)
+-- SELECT k.id, k.ad, k.soyad, vk.rol, vk.motif, vk.guvenilirlik
+-- FROM vaka_kisileri vk
+-- JOIN kisiler k ON k.id = vk.kisi_id
+-- WHERE vk.vaka_id = ?
+-- ORDER BY vk.rol, k.soyad, k.ad;
+
+-- vaka_kisi_ekle(vaka_id, kisi_id, rol, motif, guvenilirlik)
+-- INSERT INTO vaka_kisileri (vaka_id, kisi_id, rol, motif, guvenilirlik) VALUES (?, ?, ?, ?, ?);
+
+-- vaka_kisi_sil(vaka_id, kisi_id)
+-- DELETE FROM vaka_kisileri WHERE vaka_id = ? AND kisi_id = ?;
+
+-- delil_ekle(vaka_id, tur, delil, analiz_turu, kaynak, tanik_id)
+-- INSERT INTO deliller (vaka_id, kisi_id, tur, aciklama, yer, zaman, kayit_tarihi, analiz_turu, kaynak, tanik_id)
+-- VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+-- delil_guncelle(tur, delil, analiz_turu, kaynak, tanik_id)
+-- UPDATE deliller SET kisi_id = ?, tur = ?, aciklama = ?, yer = ?, zaman = ?, kayit_tarihi = ?,
+--        analiz_turu = ?, kaynak = ?, tanik_id = ?
+-- WHERE id = ?;
+
+-- delil_sil(delil_id)
+-- DELETE FROM deliller WHERE id = ?;

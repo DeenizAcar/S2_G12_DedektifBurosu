@@ -71,6 +71,9 @@ kod/
     zaman_cizelgesi.py    # alibi/delil zaman çizelgesi (AnalizSahnesi'nden)
     suphe_analizi.py      # şüphe sıralaması, analiz raporu, fail işaretleme (AnalizSahnesi'nden)
     vaka_verisi.py        # VeriTabani satırlarını model nesnelerine çevirir; VakaAnalizi
+    vaka_dosyasi.py       # vakadaki kişiler + delil CRUD ekranı (AnalizSahnesi'nden)
+    iliski_panosu.py      # sürüklenebilir kartlar ve ipler (AnalizSahnesi'nden)
+    onay.py               # ortak onay penceresi (silme, çıkış, kaydedilmemiş değişiklik)
     yapim_asamasinda.py   # henüz yazılmamış ekranlar için geçici "iç yazışma" sayfası
     tema.py               # renkler, yazı tipleri, kâğıt temalı Treeview stili
     dokular.py            # Pillow ile kâğıt/masa/kraft/damga görüntüleri
@@ -102,7 +105,13 @@ gerektirirse bu listeye eklenir. `vt` `None` ise ekranlar "bağlantısız" modda
 | `vaka_sil(vaka_id)` | — | yeni vaka |
 | `vaka_supheliler(vaka_id)` | `[(kisi_id, ad, soyad, motif), ...]` (rol = 'Şüpheli') | zaman çizelgesi, şüphe analizi |
 | `vaka_alibileri(vaka_id)` | `[(kisi_id, yer, baslangic, bitis, aciklama, id), ...]` baslangic sırasıyla | zaman çizelgesi, şüphe analizi |
-| `vaka_delilleri(vaka_id)` | `[(id, kisi_id, tur, aciklama, yer, zaman, kayit_tarihi, analiz_turu, kaynak, tanik_id), ...]` | zaman çizelgesi, şüphe analizi |
+| `vaka_delilleri(vaka_id)` | `[(id, kisi_id, tur, aciklama, yer, zaman, kayit_tarihi, analiz_turu, kaynak, tanik_id), ...]` | zaman çizelgesi, şüphe analizi, vaka dosyası, ilişki panosu |
+| `vaka_kisileri(vaka_id)` | `[(kisi_id, ad, soyad, rol, motif, guvenilirlik), ...]` | vaka dosyası |
+| `vaka_kisi_ekle(vaka_id, kisi_id, rol, motif, guvenilirlik)` | — | vaka dosyası |
+| `vaka_kisi_sil(vaka_id, kisi_id)` | — | vaka dosyası |
+| `delil_ekle(vaka_id, tur, delil, analiz_turu, kaynak, tanik_id)` | yeni id (int); `delil` bir `Delil` nesnesi | vaka dosyası |
+| `delil_guncelle(tur, delil, analiz_turu, kaynak, tanik_id)` | — (`delil.id`'ye göre) | vaka dosyası |
+| `delil_sil(delil_id)` | — | vaka dosyası |
 
 Bu metotların SQL metinleri `veritabani.sql`'in 3. bölümünde öneri olarak duruyor; `VeriTabani`
 metotlarını sınıf sahibi yazar. Metot yoksa ekranlar çökmez, "metodu henüz yazılmadı" der.

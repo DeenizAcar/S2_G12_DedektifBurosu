@@ -11,9 +11,11 @@ README ad-soyadlar ve YZ tablosu düzeltildi.
 **Sıradaki (sırayla):**
 1. Deniz: 7 vaka metodu (`kod/deneme_vaka.py`, hedef 9/9).
 2. Ahmet: `modeller/delil.py` (`kod/deneme_delil.py`), kendi adıyla parça parça commit.
-3. Delil ve vaka-kişi metot adlarını kararlaştır (öneri: `vaka_kisileri`, `delil_ekle`, `delil_guncelle`,
-   `delil_sil`, `vaka_kisi_ekle`, `vaka_kisi_sil`), sonra Vaka Dosyası + İlişki Panosu ekranları.
-4. GUI: çıkışta onay, kaydedilmemiş değişiklik onayı, silme onaylarında "Sil/Vazgeç".
+3. Deniz: 6 metot daha (`vaka_kisileri`, `vaka_kisi_ekle`, `vaka_kisi_sil`, `delil_ekle`, `delil_guncelle`,
+   `delil_sil`; sözleşme CLAUDE.md, SQL veritabani.sql 3. bölüm).
+4. Vaka Dosyası + İlişki Panosu yazıldı, geçici sınıflarla test edildi. `vaka_dosyasi.py`, `iliski_panosu.py`
+   ve `ana_pencere.py`deki bağlantı satırları **commit edilmedi**: Ahmet deneyip kendi adıyla commit edecek.
+   Onay pencereleri (silme, çıkış, kaydedilmemiş değişiklik) tüm ekranlarda hazır.
 5. Haktan'ın yerine (biz): ekran testi, sınıf diyagramı, ekran görüntüleri. Kendi kodunun sunumu onda kalır.
 6. commit_gecmisi.pdf, sunum, temiz .db, zip, zip'i başka klasörde çalıştırma.
 

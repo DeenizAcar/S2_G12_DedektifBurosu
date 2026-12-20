@@ -18,6 +18,7 @@ class AnalizSahnesi(Sahne):
     def __init__(self, master, uygulama, vaka_id=None):
         super().__init__(master, uygulama)
         self.vakalar = []          # [(vaka_id, baslik, durum, olay_baslangic), ...]
+        self._secili_secenek = "—"
         self.analiz = None         # VakaAnalizi ya da None
         self.bos_mesaj = ""        # analiz kurulamadıysa ekranda gösterilecek açıklama
 
@@ -68,6 +69,9 @@ class AnalizSahnesi(Sahne):
     def _secim_degisti(self, secenek):
         for v in self.vakalar:
             if self._secenek(v) == secenek:
+                if not self.birakilabilir():
+                    self.secici.set(self._secili_secenek)
+                    return
                 self.uyg.ses.cal("kagit")
                 self.vaka_yukle(v[0])
                 return
@@ -78,9 +82,10 @@ class AnalizSahnesi(Sahne):
         if vaka_id is not None:
             for v in self.vakalar:
                 if v[0] == vaka_id:
-                    self.secici.set(self._secenek(v))
+                    self._secili_secenek = self._secenek(v)
+                    self.secici.set(self._secili_secenek)
             try:
-                self.analiz = VakaAnalizi(self.uyg.vt, vaka_id)
+                self.analiz = self.veri_oku(vaka_id)
                 self.bos_mesaj = ""
             except VeriEksik as hata:
                 self.bos_mesaj = str(hata)
@@ -92,6 +97,10 @@ class AnalizSahnesi(Sahne):
         self.vaka_yuklendi()
         if ciz:
             self.yeniden_ciz()
+
+    def veri_oku(self, vaka_id):
+        """Seçilen vakanın verisi. Dönen nesnenin .vaka özelliği olmalıdır."""
+        return VakaAnalizi(self.uyg.vt, vaka_id)
 
     def vaka_yuklendi(self):
         """Alt sınıflar yeni vaka yüklenince kendi durumlarını sıfırlar."""

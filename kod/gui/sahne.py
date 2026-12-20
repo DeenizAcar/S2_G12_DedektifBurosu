@@ -8,7 +8,7 @@ import tkinter as tk
 import customtkinter as ctk
 from PIL import Image, ImageTk
 
-from gui import dokular, tema
+from gui import dokular, onay, tema
 
 TASARIM_W, TASARIM_H = 1280, 720
 UST_BANT = 48
@@ -56,6 +56,16 @@ class Sahne(ctk.CTkFrame):
     def ciz(self):
         """Alt sınıflar sahneyi burada çizer."""
         raise NotImplementedError
+
+    # --- kaydedilmemiş değişiklik ----------------------------------------
+    def kaydedilmemis(self):
+        """Formu olan ekranlar kaydedilmemiş değişiklik varsa True döndürür."""
+        return False
+
+    def birakilabilir(self):
+        """Formdan ayrılmadan önce gerekiyorsa onay ister."""
+        return not self.kaydedilmemis() or onay.sor(
+            self, "Kaydedilmemiş değişiklik", "Kaydetmeden çıkılsın mı?", evet="Çık", hayir="Vazgeç")
 
     # --- koordinat yardımcıları -----------------------------------------
     def P(self, x, y):
