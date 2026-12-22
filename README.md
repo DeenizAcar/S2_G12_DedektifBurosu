@@ -88,4 +88,4 @@ Veri tabanı `kod/dedektif_burosu.db` dosyasıdır. Dosya yoksa ilk açılışta
 
 | Araç | Kullanım |
 |---|---|
-| Claude (Anthropic) | `kod/gui/` arayüzü, `veritabani.sql` şeması ve sorgu metinleri, README, diyagram ve sunum; back end sınıflarında (`kod/modeller/`, `kod/veritabani.py`) kod yazdırılmadı, yalnızca kavram açıklaması ve hata yeri/nedeni alındı |
+| Claude (Anthropic) | `kod/gui/` arayüzü, `veritabani.sql` şeması ve sorgu metinlerinde destek, README, diyagram ve sunum; back end sınıflarında (`kod/modeller/`, `kod/veritabani.py`) kod yazdırılmadı, yalnızca kavram açıklaması ve hata yeri/nedeni alındı |
